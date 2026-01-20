@@ -22,12 +22,12 @@ class LoginPage extends StatelessWidget {
               child: Column(
                 children: [
                   FadeInUp(
-                    duration: Duration(milliseconds: 1800),
+                    duration: Duration(milliseconds: 1500),
                     child: _box(),
                   ),
                   SizedBox(height: 30),
                   FadeInUp(
-                    duration: Duration(milliseconds: 1900),
+                    duration: Duration(milliseconds: 1500),
                     child: _btn(),
                   ),
                   SizedBox(height: 20),

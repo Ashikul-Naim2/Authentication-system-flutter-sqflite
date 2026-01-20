@@ -6,8 +6,13 @@ class AuthController extends GetxController {
   final DBHelper db = DBHelper.instance;
 
   RxString userName = ''.obs;
-
+//sign up
   Future<void> signup(String name, String email, String password) async {
+    if (name.isEmpty || email.isEmpty || password.isEmpty) {
+      Get.snackbar("Error", "All fields are required");
+      return;
+    }
+
     bool success = await db.signupUser(
       UserModel(name: name, email: email, password: password),
     );
@@ -19,7 +24,7 @@ class AuthController extends GetxController {
       Get.snackbar("Error", "Email already exists");
     }
   }
-
+// login
   Future<void> login(String email, String password) async {
     final user = await db.loginUser(email, password);
 
@@ -29,5 +34,10 @@ class AuthController extends GetxController {
     } else {
       Get.snackbar("Error", "Invalid credentials");
     }
+  }
+// log out
+  void logout() {
+    userName.value = '';
+    Get.offAllNamed('/login');
   }
 }
